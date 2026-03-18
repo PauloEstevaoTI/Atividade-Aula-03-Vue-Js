@@ -4,6 +4,7 @@ import ProductCard from './components/card/ProductCard.vue'
 import CartItem from './components/card/CartItem.vue'
 import { Cart } from './model/cart.model'
 import { Category } from './model/category.model'
+import ConfirmDialog from 'primevue/confirmdialog'
 
 export default {
   data() {
@@ -35,37 +36,34 @@ export default {
     getFinalPrice() {
       return this.cart.getTotalPrice().toFixed(2).replace('.', ',')
     },
+    toggleDarkMode() {
+      document.documentElement.classList.toggle('my-app-dark')
+    },
   },
   components: {
     ProductCard,
     CartItem,
+    ConfirmDialog,
   },
 }
 </script>
 
 <template>
-  <main>
+  <ConfirmDialog />
+  <main class="p-5">
+    <Button label="Toggle Dark Mode" @click="toggleDarkMode()">Dark Mode</Button>
     <section
-      class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6 justify-items-center"
+      class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-6 gap-6 justify-items-center mt-5"
     >
       <div v-for="product in products" :key="product.id">
         <ProductCard :product="product" @add-to-cart="addToCart" />
       </div>
     </section>
   </main>
-  <div class="flex flex-col gap-4">
-    <h1>Carrinho</h1>
-    <!-- <div v-if="cart.list.length > 0" class="flex flex-col gap-4">
-      <div v-for="item in cart.list" :key="item.product.id">
-        <CartItem
-          :item="item"
-          @remove-from-cart="removeFromCart"
-          @delete-from-cart="deleteFromCart"
-        />
-      </div>
-    </div> -->
+  <div class="flex flex-col gap-4 p-5">
+    <h1 class="text-2xl font-bold">Carrinho</h1>
+
     <DataView :value="cart.list">
-      <!-- LISTA -->
       <template #list="slotProps">
         <div class="flex flex-col gap-4">
           <div v-for="item in slotProps.items" :key="item.product.id">
@@ -79,12 +77,11 @@ export default {
         </div>
       </template>
 
-      <!-- ESTADO VAZIO -->
       <template #empty>
         <div
           class="border border-slate-500 bg-slate-400 rounded-md flex items-center justify-center h-64 w-105!"
         >
-          <p class="text-gray-500 text-lg">🛒 Seu carrinho está vazio</p>
+          <p class="text-white text-lg">🛒 Seu carrinho está vazio</p>
         </div>
       </template>
     </DataView>

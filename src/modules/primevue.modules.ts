@@ -12,6 +12,7 @@ export function setPrimeVue(app: App): void {
     theme: {
       preset: Aura,
       options: {
+        darkModeSelector: '.my-app-dark',
         cssLayer: false,
       },
     },

@@ -1,156 +1,59 @@
 # ecommerce
 
-# 🚀 Atividade Prática: E-commerce com Vue.js & Options API
+# 🚀 Atividade Prática: Evoluindo a UI com PrimeVue & Tailwind
 
-Olá, turma! 👋  
-Hoje vamos dar o próximo passo: tirar nossa lógica de negócio do arquivo `.ts` e levá-la para o navegador! Vamos construir a interface do nosso e-commerce utilizando Vue.js e integrar as Models que criamos anteriormente.
+## 📂 Etapa 1: Configuração do Ambiente
 
-## 📂 Etapa 1: Preparação das Models
+Antes de mexer no código, precisamos preparar o terreno. Certifiquem-se de instalar as dependências necessárias:
 
-Certifiquem-se de que suas classes e interfaces estão prontas e exportadas em arquivos separados (ex: `Product.ts`, `Cart.ts`).
+- **Instalar PrimeVue:** Siga o guia oficial para configurar o plugin no seu `main.ts`.
+- **Instalar Tailwind CSS:** Configure o arquivo `tailwind.config.js` e importe as diretivas do Tailwind no seu CSS global.
+- **Preset do PrimeVue:** Escolha um tema (como o Aura ou Lara) para que os componentes já venham com uma aparência polida.
 
-### Product
+---
 
-Deve ter:
+## 🖼️ Etapa 2: Refatorando o ProductCard.vue
 
-- `id`
-- `name`
-- `price`
-- `category`
+Substitua o HTML puro por componentes do PrimeVue e utilize classes do Tailwind para o layout.
 
-### Category
+- **Componente Card:** Utilize o `<Card>` do PrimeVue para envolver o produto.
+- **Botão:** Substitua o `<button>` comum pelo `<Button>`.
+- **Estilização:** Use Tailwind para definir espaçamentos (`p-4`), sombras (`shadow-lg`) e arredondamento de bordas.
 
-Deve ter:
+---
 
-- `id`
-- `title`
+## 🏗️ Etapa 3: Layout Principal (App.vue)
 
-### CartItem
+Vamos organizar a vitrine de produtos e o carrinho utilizando o sistema de grid do Tailwind.
 
-Interface para unir:
+- **Grid de Produtos:** Utilize classes como  
+  `grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6`  
+  para exibir seus ProductCard de forma responsiva.
 
-- `Product`
-- `quantity`
+---
 
-## 🖼️ Etapa 2: Componente de Produto (ProductCard.vue)
+## 🛒 Etapa 4: Carrinho com PrimeVue
 
-Crie um componente para exibir as informações de cada produto individualmente.
+Em vez de uma lista simples, vamos usar componentes de dados avançados:
 
-### Props
+- **DataView ou ListBox:** Utilize esses componentes para listar os CartItem. Exiba a imagem (se houver), nome, quantidade e o subtotal.
+- **InputNumber:** No carrinho, use o `<inputnumber>` com botões de incremento/decremento para alterar a quantidade de forma elegante.
 
-Use a propriedade `props` para receber um objeto do tipo `Product`.
+---
 
-### Template
+## 🔥 Seção Desafio: Experiência Premium
 
-Renderize o nome, o preço e a categoria de forma organizada.
+Se você já concluiu a migração básica, tente estas melhorias:
 
-### Evento
+- **Empty State:** Use o componente `<Card>` para mostrar um aviso amigável quando o carrinho estiver vazio.
+- **Confirmação:** Implemente o `<ConfirmDialog>` para perguntar se o usuário realmente deseja remover todos os itens do carrinho.
+- **DarkMode:** Tente implementar a troca de tema (claro/escuro) utilizando as classes `dark:` do Tailwind integradas ao PrimeVue.
 
-Adicione um botão **"Adicionar"** que, ao ser clicado, avise o componente pai sobre a ação.
+---
 
-## 🏗️ Etapa 3: Integração no Componente Pai (Options API)
+## ✅ Critérios para a Entrega:
 
-No seu arquivo principal (ex: `App.vue`), utilize a estrutura de **Options API**.
-
-### data()
-
-- Crie uma lista de produtos (`products`) com dados fictícios.
-- Inicialize uma lista para o carrinho (`cartItems: []`).
-
-### methods
-
-Crie o método:
-
-addToCart(product)
-
-Lógica:
-
-- Verifique se o produto já está no carrinho.
-- Se sim, aumente a quantidade.
-- Se não, adicione o novo item ao array.
-
-### v-for
-
-No template, utilize a diretiva `v-for` para percorrer sua lista de produtos e renderizar um `ProductCard` para cada um.
-
-## 🛒 Etapa 4: Resumo do Carrinho
-
-Exiba na tela as informações dinâmicas do carrinho:
-
-- **Total de itens:** Quantidade total de unidades selecionadas.
-- **Preço Final:** A soma total do valor dos produtos no carrinho.
-
-## 🔥 Seção Desafio: Para quem quer elevar o nível!
-
-Terminou a entrega mínima? Tente estes desafios para aprimorar suas habilidades.
-
-### Gestão de Itens
-
-- Implemente a função de remover uma unidade de um item no carrinho.
-- Adicione um botão para excluir o item (remover todas as unidades de uma vez).
-
-### A Model Rica (Arquitetura Pro)
-
-Em vez de fazer a lógica de adicionar/remover dentro do `methods` do Vue, utilize a sua classe `Cart.ts`.
-
-- Instancie o carrinho no `data()`:
-
-cart: new Cart()
-
-- Faça com que o Vue apenas chame os métodos da classe:
-
-this.cart.addItem(product)
-
-Deixando o componente visual **"limpo" de regras de negócio**.
-
-### Listagem Detalhada
-
-Use outro `v-for` para mostrar uma pequena lista/tabela com os itens que já estão no carrinho, exibindo:
-
-Nome x Quantidade
-
-## ✅ Critérios para a Entrega Mínima
-
-### Uso de Options API
-
-Estrutura correta de:
-
-- `data`
-- `methods`
-- `props`
-
-### Tipagem
-
-Código em **TypeScript**, sem o uso de `any`.
-
-### Funcionalidade
-
-O botão de **adicionar** deve atualizar os totais na tela corretamente.
-
-### Componentização
-
-O produto deve ser obrigatoriamente um componente separado.
-
-## Project Setup
-
-```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
-npm run dev
-```
-
-### Type-Check, Compile and Minify for Production
-
-```sh
-npm run build
-```
-
-### Lint with [ESLint](https://eslint.org/)
-
-```sh
-npm run lint
-```
+- **Integração PrimeVue:** Uso obrigatório de pelo menos 2 componentes diferentes (ex: Card, Button).
+- **Design com Tailwind:** A página não deve ter CSS customizado "na mão"; use as classes utilitárias para margens, cores e responsividade.
+- **Reatividade Mantida:** A lógica de `addToCart` deve continuar funcionando perfeitamente dentro da Options API.
+- **Tipagem (TypeScript):** Mantenha as interfaces `Product` e `CartItem` protegendo seu código.

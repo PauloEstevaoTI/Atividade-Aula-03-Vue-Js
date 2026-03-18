@@ -1,10 +1,5 @@
 <!-- eslint-disable vue/no-mutating-props -->
 <template>
-  <!-- <h3>{{ item.product.name }}</h3>
-    <p>R$ {{ item.product.price.toFixed(2).replace('.', ',') }}</p>
-    <span>{{ item.quantity }} <button @click="removeFromCart(item.product)">-</button></span>
-    <button @click="deleteFromCart(item.product)">Deletar</button>
-  </div> -->
   <Card style="width: 100%; min-width: 200px; max-width: 420px">
     <template #content>
       <div class="flex flex-row gap-2">
@@ -17,12 +12,6 @@
 
     <template #footer>
       <div class="flex justify-end gap-2">
-        <!-- <AppButton @click="addToCart(item.product)">Adicionar</AppButton>
-        <span class="flex items-center justify-center text-xl"
-          ><strong>{{ item.quantity }}</strong></span
-        > -->
-        <!-- <AppButton @click="removeFromCart(item.product)">-</AppButton> -->
-
         <InputNumber
           v-model="item.quantity"
           showButtons
@@ -38,7 +27,8 @@
             <span class="pi pi-minus"></span>
           </template>
         </InputNumber>
-        <AppButton @click="deleteFromCart(item.product)">Excluir</AppButton>
+
+        <AppButton @click="confirmDelete(item.product)" label="Excluir" severity="danger" />
       </div>
     </template>
   </Card>
@@ -70,6 +60,18 @@ export default defineComponent({
 
     deleteFromCart(product: Product) {
       this.$emit('delete-from-cart', product)
+    },
+
+    confirmDelete(product: Product) {
+      this.$confirm.require({
+        message: 'Tem certeza que deseja excluir?',
+        header: 'Confirmação',
+        icon: 'pi pi-exclamation-triangle',
+
+        accept: () => {
+          this.deleteFromCart(product)
+        },
+      })
     },
   },
 })
