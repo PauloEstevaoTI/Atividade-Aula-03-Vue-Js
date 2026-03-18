@@ -1,6 +1,6 @@
 import { Product } from './product.model'
 
-interface CartItem {
+export interface CartItem {
   product: Product
   quantity: number
 }
