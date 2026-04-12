@@ -18,7 +18,7 @@ export function setPrimeVue(app: App): void {
     },
   })
   app.component('AppButton', Button)
-  // eslint-disable-next-line vue/multi-word-component-names
+
   app.component('Card', Card)
   app.component('DataView', DataView)
   app.component('InputNumber', InputNumber)

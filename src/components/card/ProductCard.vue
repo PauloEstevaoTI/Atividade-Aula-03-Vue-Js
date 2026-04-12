@@ -26,7 +26,7 @@
 
     <template #footer>
       <div class="flex justify-around">
-        <AppButton @click="addToCart(product)">Adicionar</AppButton>
+        <AppButton @click.stop="addToCart(product)">Adicionar</AppButton>
         <!-- <AppButton @click="removeFromCart(product)">-</AppButton>
         <AppButton @click="deleteFromCart(product)">Excluir</AppButton> -->
       </div>
@@ -60,6 +60,11 @@ export default defineComponent({
 
     deleteFromCart(product: Product) {
       this.$emit('delete-from-cart', product)
+    },
+
+    goToDetails(product: Product) {
+      const id = product.id
+      this.$router.push({ path: `/products/${id}` })
     },
   },
 })

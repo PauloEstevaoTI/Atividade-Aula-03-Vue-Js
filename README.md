@@ -1,59 +1,28 @@
 # ecommerce
 
-# 🚀 Atividade Prática: Evoluindo a UI com PrimeVue & Tailwind
+# 🚀 Atividade Prática: Arquitetura de Rotas e Segurança com PrimeVue
 
-## 📂 Etapa 1: Configuração do Ambiente
+## Configuração do Roteador
 
-Antes de mexer no código, precisamos preparar o terreno. Certifiquem-se de instalar as dependências necessárias:
+Transforme a aplicação em múltiplas visualizações. Defina os caminhos para a Home (vitrine), Detalhes do Produto (rota dinâmica com ID) e o Carrinho/Checkout. Substitua cliques manuais por <router-link> ou pelo componente <Menubar> do PrimeVue para navegação.
 
-- **Instalar PrimeVue:** Siga o guia oficial para configurar o plugin no seu `main.ts`.
-- **Instalar Tailwind CSS:** Configure o arquivo `tailwind.config.js` e importe as diretivas do Tailwind no seu CSS global.
-- **Preset do PrimeVue:** Escolha um tema (como o Aura ou Lara) para que os componentes já venham com uma aparência polida.
+## Layouts Diferenciados (Consumidor vs. Admin)
 
----
+Separe visualmente as áreas da aplicação. O Layout do Consumidor deve manter o Header e o carrinho visíveis entre as trocas de página. Já o Layout de Admin deve apresentar uma estrutura de Dashboard, preferencialmente com um menu lateral para gestão.
 
-## 🖼️ Etapa 2: Refatorando o ProductCard.vue
+## Guards e Proteção de Acesso
 
-Substitua o HTML puro por componentes do PrimeVue e utilize classes do Tailwind para o layout.
+Implemente a lógica de segurança para validar a navegação. Use o beforeEach para criar um Guard de Checkout, impedindo o acesso à finalização de compra se o usuário não estiver autenticado. Adicione também um Guard de Role para a rota administrativa, garantindo que apenas usuários com permissão ADMIN acessem a área.
 
-- **Componente Card:** Utilize o `<Card>` do PrimeVue para envolver o produto.
-- **Botão:** Substitua o `<button>` comum pelo `<Button>`.
-- **Estilização:** Use Tailwind para definir espaçamentos (`p-4`), sombras (`shadow-lg`) e arredondamento de bordas.
+## 🔥 Seção Desafio: Experiência Administrativa
 
----
+Gestão de Dados: No layout de Admin, utilize o componente <DataTable> do PrimeVue para listar os produtos.
+Breadcrumbs Dinâmicos: Utilize o componente de "Caminho de Rato" para indicar a posição do usuário na hierarquia de rotas.
+Nested Routes: Organize o Admin com rotas filhas, separando a lista de produtos dos relatórios de vendas.
 
-## 🏗️ Etapa 3: Layout Principal (App.vue)
+## ✅ Critérios para a Entrega
 
-Vamos organizar a vitrine de produtos e o carrinho utilizando o sistema de grid do Tailwind.
-
-- **Grid de Produtos:** Utilize classes como  
-  `grid grid-cols-1 md:grid-cols-3 lg:grid-cols-4 gap-6`  
-  para exibir seus ProductCard de forma responsiva.
-
----
-
-## 🛒 Etapa 4: Carrinho com PrimeVue
-
-Em vez de uma lista simples, vamos usar componentes de dados avançados:
-
-- **DataView ou ListBox:** Utilize esses componentes para listar os CartItem. Exiba a imagem (se houver), nome, quantidade e o subtotal.
-- **InputNumber:** No carrinho, use o `<inputnumber>` com botões de incremento/decremento para alterar a quantidade de forma elegante.
-
----
-
-## 🔥 Seção Desafio: Experiência Premium
-
-Se você já concluiu a migração básica, tente estas melhorias:
-
-- **Empty State:** Use o componente `<Card>` para mostrar um aviso amigável quando o carrinho estiver vazio.
-- **Confirmação:** Implemente o `<ConfirmDialog>` para perguntar se o usuário realmente deseja remover todos os itens do carrinho.
-- **DarkMode:** Tente implementar a troca de tema (claro/escuro) utilizando as classes `dark:` do Tailwind integradas ao PrimeVue.
-
----
-
-## ✅ Critérios para a Entrega:
-
-- **Integração PrimeVue:** Uso obrigatório de pelo menos 2 componentes diferentes (ex: Card, Button).
-- **Design com Tailwind:** A página não deve ter CSS customizado "na mão"; use as classes utilitárias para margens, cores e responsividade.
-- **Reatividade Mantida:** A lógica de `addToCart` deve continuar funcionando perfeitamente dentro da Options API.
-- **Tipagem (TypeScript):** Mantenha as interfaces `Product` e `CartItem` protegendo seu código.
+Navegação Funcional: Transição fluida entre Home e Detalhes sem recarregar a página.
+Proteção de Rota (Mínimo): A rota de "Detalhes de Compra/Checkout" deve possuir um guard ativo.
+Layouts Distintos: A área administrativa deve ter um visual claramente diferente da área do consumidor.
+Integração PrimeVue & Tailwind: Uso de componentes como <Card>, <Button> e <Menu> estilizados via classes utilitárias.
