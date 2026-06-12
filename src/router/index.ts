@@ -5,12 +5,29 @@ import ProductDetail from '@/views/ProductDetail.vue'
 import Products from '@/views/Products.vue'
 import Dashboard from '@/views/admin/Dashboard.vue'
 import ProductAdmin from '@/views/admin/ProductAdmin.vue'
+import NotFound from '@/views/NotFound.vue'
+import History from '@/views/History.vue'
 import Checkout from '@/views/Checkout.vue'
-import { createRouter, createWebHistory } from 'vue-router'
+import Login from '@/views/Login.vue'
+import Register from '@/views/Register.vue'
+import { createRouter, createWebHistory, type Router } from 'vue-router'
+import { authorizedGuard } from './guards/authorized.guard'
+import { authenticatedGuard } from './guards/authenticated.guard'
 
 const router = createRouter({
   history: createWebHistory(import.meta.env.BASE_URL),
   routes: [
+    {
+      path: '/login',
+      component: Login,
+      meta: {
+        auth: false,
+      },
+    },
+    {
+      path: '/register',
+      component: Register,
+    },
     {
       path: '/',
       component: CustomerLayout,
@@ -28,7 +45,15 @@ const router = createRouter({
           component: ProductDetail,
           meta: {
             auth: true,
-            role: ['customer'],
+            role: ['CUSTOMER'],
+          },
+        },
+        {
+          path: 'history',
+          component: History,
+          meta: {
+            auth: true,
+            role: ['CUSTOMER'],
           },
         },
         {
@@ -36,7 +61,7 @@ const router = createRouter({
           component: Checkout,
           meta: {
             auth: true,
-            role: ['customer'],
+            role: ['CUSTOMER'],
           },
         },
       ],
@@ -45,7 +70,7 @@ const router = createRouter({
       path: '/admin',
       meta: {
         auth: true,
-        role: ['admin'],
+        role: ['ADMIN'],
       },
       component: AdminLayout,
       children: [
@@ -59,25 +84,14 @@ const router = createRouter({
         },
       ],
     },
+    {
+      path: '/:pathMatch(.*)*',
+      component: NotFound,
+    },
   ],
 })
 
-router.beforeEach((to) => {
-  if (to?.meta?.auth) {
-    const token = {
-      isAuth: true,
-      role: 'customer',
-    }
-    if (token.isAuth) {
-      const roles = to.meta.role as string[]
-      if (roles.some((role) => role === token.role)) return true
-      else return 'login'
-    } else {
-      return 'login'
-    }
-  } else {
-    return true
-  }
-})
+authorizedGuard(router)
+authenticatedGuard(router)
 
 export default router

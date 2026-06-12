@@ -5,6 +5,7 @@ import CartItem from '@/components/card/CartItem.vue'
 import { Cart } from '@/model/cart.model'
 import { Category } from '@/model/category.model'
 import ConfirmDialog from 'primevue/confirmdialog'
+import { ProductRest } from '@/services/rest/product.rest'
 
 export default {
   data() {
@@ -22,6 +23,11 @@ export default {
         new Product(4, 'Bota Timberland', 299.99, category2),
       ],
     }
+  },
+  computed: {
+    rest(): ProductRest {
+      return new ProductRest()
+    },
   },
   methods: {
     addToCart(product: Product) {
@@ -56,7 +62,17 @@ export default {
         },
       })
     },
+    getProducts() {
+      const params = {
+        page: 1,
+        limit: 10,
+      }
+      this.rest.getAll(params).then((res) => {
+        console.log(res, 'response')
+      })
+    },
   },
+
   components: {
     ProductCard,
     CartItem,

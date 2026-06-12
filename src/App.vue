@@ -1,8 +1,13 @@
-<script lang="ts">
-import { defineComponent } from 'vue'
-export default defineComponent({})
-</script>
-
 <template>
+  <Toast />
   <RouterView />
 </template>
+<script lang="ts">
+import Toast from 'primevue/toast'
+import { defineComponent } from 'vue'
+export default defineComponent({
+  components: {
+    Toast,
+  },
+})
+</script>

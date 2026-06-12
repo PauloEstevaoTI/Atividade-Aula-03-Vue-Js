@@ -1,28 +1,126 @@
 # ecommerce
 
-# 🚀 Atividade Prática: Arquitetura de Rotas e Segurança com PrimeVue
+# 🚀 Atividade Prática: Autenticação Segura com Pinia, Vuelidate e PrimeVue
 
-## Configuração do Roteador
+## Gerenciamento de Estado (Pinia)
 
-Transforme a aplicação em múltiplas visualizações. Defina os caminhos para a Home (vitrine), Detalhes do Produto (rota dinâmica com ID) e o Carrinho/Checkout. Substitua cliques manuais por <router-link> ou pelo componente <Menubar> do PrimeVue para navegação.
+Crie uma `authStore` para centralizar a lógica de autenticação da aplicação. A store deve gerenciar o estado do usuário (`user`, `token` e `isAuthenticated`).
 
-## Layouts Diferenciados (Consumidor vs. Admin)
+Implemente as actions simuladas para:
 
-Separe visualmente as áreas da aplicação. O Layout do Consumidor deve manter o Header e o carrinho visíveis entre as trocas de página. Já o Layout de Admin deve apresentar uma estrutura de Dashboard, preferencialmente com um menu lateral para gestão.
+- Login
+- Register
+- Logout
 
-## Guards e Proteção de Acesso
+Substitua qualquer estado local de autenticação pelos componentes para consumir reativamente os dados providos pela sua store.
 
-Implemente a lógica de segurança para validar a navegação. Use o beforeEach para criar um Guard de Checkout, impedindo o acesso à finalização de compra se o usuário não estiver autenticado. Adicione também um Guard de Role para a rota administrativa, garantindo que apenas usuários com permissão ADMIN acessem a área.
+---
 
-## 🔥 Seção Desafio: Experiência Administrativa
+## Formulários de Login e Registro (UI com PrimeVue)
 
-Gestão de Dados: No layout de Admin, utilize o componente <DataTable> do PrimeVue para listar os produtos.
-Breadcrumbs Dinâmicos: Utilize o componente de "Caminho de Rato" para indicar a posição do usuário na hierarquia de rotas.
-Nested Routes: Organize o Admin com rotas filhas, separando a lista de produtos dos relatórios de vendas.
+Construa duas visualizações distintas (ou componentes alternáveis em abas) para:
 
-## ✅ Critérios para a Entrega
+- Login
+- Criação de Conta
 
-Navegação Funcional: Transição fluida entre Home e Detalhes sem recarregar a página.
-Proteção de Rota (Mínimo): A rota de "Detalhes de Compra/Checkout" deve possuir um guard ativo.
-Layouts Distintos: A área administrativa deve ter um visual claramente diferente da área do consumidor.
-Integração PrimeVue & Tailwind: Uso de componentes como <Card>, <Button> e <Menu> estilizados via classes utilitárias.
+Utilize a composição do PrimeVue combinada com o Tailwind CSS para o layout.
+
+Aplique componentes como:
+
+- `<Card>` para o contêiner central
+- `<InputText>` para e-mail/nome
+- `<Password>` com `toggleMask` para as senhas
+- `<Button>` para a submissão
+
+---
+
+## Validação de Dados Estrita (Vuelidate)
+
+Implemente o Vuelidate para proteger as entradas de dados antes de disparar as actions do Pinia.
+
+### No Login
+
+Exija que:
+
+- O e-mail seja válido
+- A senha esteja preenchida
+
+### No Registro
+
+Valide:
+
+- Nome (obrigatório)
+- E-mail (formato correto)
+- Senha (mínimo de 6 caracteres)
+
+Crie uma validação customizada ou baseada no Vuelidate para o campo **Confirmar Senha**, garantindo que ambos os campos de senha coincidam.
+
+Exiba as mensagens de erro em vermelho logo abaixo de cada input inválido.
+
+---
+
+## 🔥 Seção Desafio: Experiência de Usuário (UX) e Integração
+
+### Feedback Visual e Loading
+
+Utilize o componente `<Toast>` do PrimeVue para exibir mensagens de:
+
+- Sucesso (`"Login realizado!"`)
+- Erro (`"Credenciais inválidas"`)
+
+Adicione a propriedade `loading` nos botões de submit do PrimeVue enquanto a action do Pinia estiver processando.
+
+> Simule um delay utilizando `setTimeout`.
+
+### Amarração com o Router (Guards)
+
+Conecte esta atividade com a anterior.
+
+Após um login bem-sucedido:
+
+- Redirecione o usuário automaticamente para a Home
+- Ou para a rota de Checkout de onde ele veio
+
+Se o usuário fizer logout:
+
+- Redirecione-o para a tela de Login
+- Limpe completamente o estado de autenticação
+
+---
+
+# ✅ Critérios para a Entrega
+
+## Estado Centralizado
+
+A `authStore` deve ser a única fonte da verdade para o status de autenticação do usuário em toda a aplicação.
+
+## Validação Reativa
+
+Não deve ser possível submeter o formulário:
+
+- O botão deve permanecer bloqueado **ou**
+- A action deve ser abortada
+
+caso as regras do Vuelidate não sejam integralmente atendidas.
+
+## Feedback de Erro Claro
+
+O usuário deve saber exatamente qual campo falhou na validação.
+
+Exemplos:
+
+- `"As senhas não coincidem"`
+- `"E-mail inválido"`
+
+Utilize classes utilitárias do Tailwind para destacar:
+
+- Bordas vermelhas
+- Textos vermelhos
+
+## Integração UI
+
+Utilize de forma coesa os componentes de formulário do PrimeVue, garantindo:
+
+- Acessibilidade
+- Design limpo
+- Boa experiência de uso
